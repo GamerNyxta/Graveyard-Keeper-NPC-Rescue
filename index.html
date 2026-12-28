@@ -1,0 +1,466 @@
+<!doctype html>
+<html lang="es"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>Rescate de PNJ · v6 · Graveyard Keeper</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f4eedf;color:#1d342e;font:16px/1.5 "Segoe UI",system-ui,sans-serif;--ink:#153d35;--green:#19604c;--line:#e4ddcc;--muted:#52635a;--paper:#fffdf7}
+main{width:min(716px,100%);margin:auto;padding:26px 16px 32px}article{border:1px solid #ddd4bf;border-radius:19px;box-shadow:0 8px 24px #513e1610;overflow:hidden;background:var(--paper)}
+header{padding:23px 27px;background:var(--ink);color:#fff6de;display:flex;align-items:center;gap:21px}header svg{width:58px;flex-shrink:0;image-rendering:pixelated}
+.kicker{color:#ffd18b;font-size:12px;font-weight:750;letter-spacing:1.6px;text-transform:uppercase}
+h1{font:700 clamp(29px,5vw,39px)/1.12 Georgia,serif;letter-spacing:-.8px;margin:6px 0 3px}header p{font-size:14px;color:#d1e5d7;margin:6px 0 0}
+section{padding:21px 26px}p{margin:5px 0}strong,b{font-weight:680}p:last-child{margin-bottom:0}
+#choose{border-bottom:1px solid var(--line)}#drop{margin-top:16px;display:flex;align-items:center;gap:15px;border-radius:12px;background:#f0f4eb;border:1px dashed #89ad96;padding:15px;position:relative}
+.btn{flex-shrink:0}#drop.over{background:#d9f0db;outline:2px solid var(--green)}button,.btn{background:var(--green);border:0;border-radius:7px;cursor:pointer;color:white;font:inherit;font-weight:640;padding:11px 17px;display:inline-flex;align-items:center;justify-content:center;gap:9px;line-height:1.4}
+button:disabled{background:#e0e6df;color:#57645d;cursor:default}button:hover:not(:disabled),.btn:hover{background:#123d34}
+#folder,#file{position:absolute;width:1px;height:1px;opacity:0}#folder:focus-visible+.btn,#file:focus-visible+label,button:focus-visible,summary:focus-visible,input:focus-visible{outline:3px solid #bf672c;outline-offset:3px}
+.note,footer,#meta,#result{font-size:14px;color:var(--muted)}#meta{word-break:break-word;margin:12px 0 0}
+#status{font-size:19px;font-weight:700;line-height:1.3;margin:0}#info{font-size:15px;margin-top:5px}
+#state{border-left:4px solid #91a193;padding-left:13px}#state.good{border-color:#34875e}#state.alert{border-color:#c78725}#state.error{border-color:#bc5038;color:#8c331f}
+.row{display:flex;align-items:center;gap:9px;border-top:1px solid #e8e2d4;padding:9px 0;font-size:15px}.row:first-child{margin-top:16px}.row:last-child{border-bottom:1px solid #e8e2d4}
+.row input{width:18px;height:18px;margin:0 1px;accent-color:var(--green);flex:none}.row .dot{width:20px;flex:none;color:#477a64;display:inline-grid;place-items:center}
+.row span:last-child{margin-left:auto;text-align:right;font-size:14px;color:var(--muted)}
+.row.warn span:last-child{font-weight:650;color:#98431f}label.row{cursor:pointer}.row.warn .dot{color:#98431f}
+#controls{margin-top:15px}#controls .note{margin-bottom:11px}#result{margin-top:10px;font-weight:600;color:var(--green)}
+details{border-top:1px solid var(--line);padding:13px 26px}details[open]{padding-bottom:20px}
+summary{font-weight:660;cursor:pointer;color:var(--ink)}details p,li{font-size:15px}ol{margin:9px 0 2px;padding-left:22px}li{margin:7px 0}
+code{display:block;font:14px/1.45 Consolas,monospace;white-space:normal;overflow-wrap:anywhere;padding:10px;background:#f1eee3;border-radius:6px;margin:8px 0;user-select:all}
+footer{margin:13px 4px 0}#coords{list-style:none;padding:0}#coords li{font-variant-numeric:tabular-nums;padding:5px 0}
+[hidden]{display:none!important}
+@media(max-width:560px){main{padding:12px 10px}header{padding:21px 16px;gap:13px}header svg{width:40px}h1{font-size:27px}.kicker{font-size:10px;letter-spacing:1px}section{padding:17px}details{padding:12px 17px}#drop{flex-direction:column;text-align:center;gap:7px;padding:12px}.btn,button{width:100%}.row{gap:6px;font-size:14px}.row span:last-child{font-size:13px;max-width:48%}.row input{height:20px;width:20px}}
+@media(max-width:370px){header svg{display:none}.row b{font-size:13px}}
+select,#search{background:white;border:1px solid #bccbbf;border-radius:6px;font:inherit;color:var(--ink);padding:8px;width:100%;min-width:0}
+#search{margin:12px 0}small{display:block;font-size:12px;color:var(--muted);overflow-wrap:anywhere}
+.entry{border-top:1px solid var(--line);padding:11px 0;display:grid;grid-template-columns:1fr 52%;align-items:center;gap:6px;font-size:14px}
+.entry:has(select:valid){background:#edf5e8}
+.warn b{color:#a54719}#controls{position:sticky;bottom:0;background:var(--paper);padding:12px 0;border-top:1px solid var(--line)}
+#ref{max-width:100%;margin-top:6px}#list{max-height:48vh;overflow:auto;padding-right:5px}
+@media(max-width:540px){.entry{grid-template-columns:1fr}}
+#languages{display:flex;gap:5px;justify-content:flex-end;margin-bottom:10px}
+#languages button{font-size:14px;padding:7px 14px;border:1px solid var(--green);border-radius:18px}
+#languages button[aria-pressed=false]{color:var(--ink);background:var(--paper)}
+#languages button[aria-pressed=false]:hover{background:#e3efe3}
+#ref{display:block}#refLabel{cursor:pointer;text-decoration:underline;color:var(--green)}
+#ref:focus-visible+label{outline:3px solid #bf672c}
+</style></head>
+<body><main>
+<nav id="languages" aria-label="Idioma / Language"><button lang="es" type="button" id="es" aria-pressed="true">Español</button><button lang="en" type="button" id="en" aria-pressed="false">English</button></nav>
+<article>
+<header>
+<svg viewBox="0 0 32 40" aria-hidden="true" shape-rendering="crispEdges">
+<path fill="#edb654" d="M13 0h6v2h3v7h-3V3h-6v6h-3V2h3zM8 8h16v3h3v3h3v3H2v-3h3v-3h3zM5 18h22v15h3v3h-5v3H7v-3H2v-3h3z"/>
+<path fill="#a25b27" d="M5 14h22v2H5zM5 34h22v2H5zM8 17h16v16H8z"/>
+<path fill="#ffe1a3" d="M10 18h12v14H10zM9 10h7v2H9zM7 34h8v1H7z"/>
+<path fill="#d17d2f" d="M14 32v-3h-2v-4h2v-2h2v-4h2v6h2v6h-2v3z"/>
+<path fill="#fffad6" d="M14 31v-4h2v-2h1v3h1v3z"/>
+</svg>
+<div><div class="kicker">Graveyard Keeper · Comunidad · v6</div>
+<h1>Rescate de PNJ</h1><p>Caja de servicios reales, calavera, zombis y aldeanos. Todo se procesa en tu equipo.</p></div></header>
+<section id="choose"><strong>Cierra el juego y guarda una copia de toda la carpeta.</strong>
+<label style="display:block;margin-top:14px" class="note">Ranura de la carpeta <input id="slot" type="number" min="1" step="1" value="1" style="width:72px;font:inherit;padding:5px"> · Elígela antes de abrir la carpeta.</label><div id="drop"><input id="folder" type="file" webkitdirectory multiple aria-label="Carpeta de guardado"><label class="btn" for="folder">Elegir carpeta</label><span class="note">Selecciona la carpeta de Graveyard Keeper. Se leerán solo el .dat de esa ranura y sus respaldos directos. Los archivos se quedan en tu equipo.</span></div>
+<p class="note" style="margin-top:12px"><input id="file" type="file" multiple aria-label="Partida actual"><label style="cursor:pointer;text-decoration:underline;font-weight:600" for="file">Elegir archivos sueltos</label> o arrastrarlos aquí para usar otra ranura.</p><p id="meta"></p></section>
+<section><div id="state" role="status"><h2 id="status">Activa JavaScript para continuar</h2><p id="info"></p></div>
+<div id="panel" hidden>
+<p class="note">Para cada ID se prueba primero .backup.1 y después .backup.2. Si el registro ya estaba en cero, se busca en la siguiente copia. Puedes elegir «Sin cambios» para excluirlo. Revisa cada caso antes de descargar. Algunas posiciones pueden ser intencionales.</p>
+<details id="donor"><summary>Respaldos de referencia</summary>
+<p>Puedes cargar uno o más respaldos de la misma partida. Se comparan el nombre interno y el ID. Cambiar de referencia borra la selección.</p>
+<input type="file" multiple id="ref" style="position:absolute;width:1px;height:1px;opacity:0" aria-label="Elegir respaldos"><label for="ref" id="refLabel">Elegir respaldos</label><p id="source" role="status"></p></details>
+<input type="search" id="search" placeholder="Buscar por nombre, código o ID" aria-label="Buscar PNJ">
+<div id="list"></div>
+<div id="controls"><p class="note" id="summary"></p>
+<button id="make" disabled>Descargar copia</button><p id="result" role="status"></p></div></div></section>
+<details><summary>Cómo elegir un destino</summary>
+<p>Se muestran las dos posiciones actuales en X e Y, redondeadas. Solo se marca el fallo original si ambas son exactamente (0, 0). Si solo una está en cero, la reparación queda bloqueada.</p>
+<p>El menú muestra destinos distintos a la posición actual. Cada destino indica el respaldo del que procede. Solo la caja real #13873 incluye una alternativa integrada. No mezcles guardados de partidas distintas, aunque usen la misma ranura.</p>
+<p>Si varios personajes comparten nombre, verifica su ID. No se ofrecen como destino el origen ni el punto común de retirada (15070, −6194).</p></details>
+<details id="install"><summary>Cómo instalar y probar la copia</summary>
+<p>En Windows pulsa Win + R y pega esta ruta.</p>
+<code>%USERPROFILE%\AppData\LocalLow\Lazy Bear Games\Graveyard Keeper</code>
+<ol><li>Con el juego cerrado y la carpeta respaldada, busca <b id="out">1_reparado.dat</b> en Descargas.</li>
+<li>Activa las extensiones de archivo. Renombra la copia a <b id="target">1.dat</b> y sustituye solo ese archivo en la carpeta del juego. Conserva el .info y los respaldos.</li>
+<li>Comprueba al personaje en su horario antes de volver a guardar. Si algo falla, cierra el juego y recupera el original.</li></ol></details>
+</article><footer>Herramienta no oficial y experimental. La compatibilidad depende de la versión del guardado. La herramienta no evita futuros atascos.</footer></main><script>
+"use strict";
+const people=[["Horadric","npc_tavern owner"],["Capitán","npc_captain"],["Vagner","npc_actor"],["Sra. Chain","npc_mrs chain"],["Guardia","npc_guard_2"]].map(([label,name])=>({label,name}));
+const MB=1024*1024;
+const same=(a,b)=>a.length===b.length&&a.every((v,i)=>v===b[i]);
+class SaveError extends Error {}
+function ensure(ok,msg="La estructura del guardado no coincide con la que se puede verificar."){if(!ok)throw new SaveError(msg)}
+const mismatch="Los identificadores no corresponden a los registros revisados compatibles. Comprueba la carpeta y la ranura.";
+const incomplete="El archivo parece incompleto. Vuelve a copiarlo cuando el juego haya terminado de guardar.";
+function inspect(bytes){
+ ensure(bytes.length>1000000 && bytes.length<=32*MB,"El tamaño no corresponde al guardado esperado. Selecciona el archivo de datos de la partida.");
+ const d=new DataView(bytes.buffer,bytes.byteOffset,bytes.length);
+ let pos=0,limit=bytes.length;
+ function word(){ensure(pos+4<=limit,incomplete);const v=d.getUint32(pos,true);pos+=4;return v}
+ function count(){const v=word();ensure(v<=1000000,"El tamaño de una sección es incompatible con este lector.");return v}
+ const offset=word();
+ ensure(offset>84&&offset<=bytes.length-4&&d.getUint32(16,true)===1,"No se reconoce el encabezado. Usa el guardado .dat completo, sin comprimir.");
+ pos=offset;
+ const n=count(),index=new Map(),decoder=new TextDecoder("utf-8",{fatal:true,ignoreBOM:true});
+ ensure(n>0&&n<=(limit-pos)/4,incomplete);
+ // The string table stores a .NET string length (UTF-16 code units), followed
+ // by UTF-8 bytes. A multibyte character must not shift the next length field.
+ const badText="La tabla de textos del guardado está incompleta o tiene una codificación desconocida.";
+ function readText(units){
+   const start=pos;
+   ensure(units<=limit-pos,badText);
+   for(let used=0;used<units;used++){
+     ensure(pos<limit,badText);
+     const b=bytes[pos++];
+     if(b<128)continue;
+     ensure(b>=194 && b<=244,badText);
+     if(b>=240){pos+=3;used++}else pos+=b>=224?2:1;
+     ensure(pos<=limit,badText);
+   }
+   let s;
+   try{s=decoder.decode(bytes.subarray(start,pos))}catch(_){throw new SaveError(badText)}
+   ensure(s.length===units,badText);
+   return s;
+ }
+ for(let i=0;i<n;i++){
+   const text=readText(count());
+   if(text.length>128)continue;
+   let name="";
+   for(let j=0;j<text.length;j++){
+     const c=text.charCodeAt(j);
+     name+=String.fromCharCode(c===109||c>127?c:c^109);
+   }
+   if(true)index.set(i,name);
+ }
+ ensure(pos===limit,badText);
+ ensure(index.size>0,mismatch);
+ const found=new Map(), A=0x8e5976b1, B=0x68acad95, C=0x0b8eb012, D=0xbc304685;
+ pos=80;limit=offset;
+ function group(len,depth,fields){
+   ensure(depth<90 && len<=Math.floor((limit-pos)/(fields?5:1)),incomplete);
+   let vals;
+   for(let i=0;i<len;i++){
+     const key=fields?word():0,start=pos;
+     ensure(pos<limit,incomplete);
+     const t=bytes[pos++];
+     let literal;
+     switch(t){
+       case 0:case 1:case 2:case 11:case 16:case 17:case 18:case 19:case 20:case 21:case 22:case 23:case 24:break;
+       case 3:case 5:pos+=4;break;
+       case 10:ensure(word()<n,"Una referencia de texto queda fuera de la tabla.");break;
+       case 4:case 6:case 13:pos+=8;break;
+       case 9:{const l=count();literal=readText(l);break}
+       case 14:pos+=12;break;
+       case 100:case 101:case 250:{
+         const sub=group(count(),depth+1,t===250);
+         if(key===0x32d5a9c3&&sub){if(!vals)vals=new Map();ensure(!vals.has(C));vals.set(C,sub)}
+         break;
+       }
+       default:throw new SaveError("Hay un campo desconocido ("+t+") en la posición "+start+". No se hicieron cambios.");
+     }
+     ensure(pos<=limit,incomplete);
+     if(key===A||key===B||key===C||key===D){
+       if(!vals)vals=new Map();
+       if(vals.has(key))vals.set(key,null);
+       else vals.set(key,{start,end:pos,t,literal});
+     }
+   }
+   if(vals&&vals.has(C)&&!vals.has(A))return vals.get(C);
+   if(!vals||!vals.has(A)||!vals.get(B))return;
+   const how=vals.get(B), name=how.t===10?index.get(d.getUint32(how.start+1,true)):how.literal;
+   if(!name||!(name.startsWith("npc_")||["talking_skull","zombie_in_mortuary","donkey"].includes(name)||/^crafting_skull_[0-9]+$/.test(name)||/^worker_zombie_[0-9]+$/.test(name)))return;
+   const ident=vals.get(D);
+   if(!ident||ident.t!==4||d.getUint32(ident.start+5,true)!==0)return;
+   const id=d.getUint32(ident.start+1,true);
+   const who={name,id,label:name};
+   if(![vals.get(A),vals.get(C)].every(v=>v&&[14,22].includes(v.t)))return;
+   const coords=[vals.get(A),vals.get(C)].map(r=>{
+     ensure(r&&(r.t===14||r.t===22),"Falta una posición verificable de "+who.label+".");
+     const f=i=>d.getFloat32(r.start+1+4*i,true);
+     const xyz=r.t===22?[0,0,0]:[f(0),f(1),f(2)];
+     ensure(xyz.every(Number.isFinite));
+     return {...r,xyz,zero:xyz[0]===0&&xyz[1]===0,raw:bytes.slice(r.start,r.end)};
+   });
+   const affected=coords.every(a=>a.zero),partial=!affected&&coords.some(a=>a.zero);
+   ensure(!found.has(id),mismatch);
+   found.set(id,{...who,fields:coords,affected,partial});
+ }
+ group(count(),0,true);
+ ensure(pos===offset,incomplete);
+ ensure(found.size,mismatch);
+ return [...found.values()];
+}
+function spliceFile(bytes,changes){
+ const end=new DataView(bytes.buffer,bytes.byteOffset,bytes.length).getUint32(0,true);
+ let delta=changes.reduce((v,x)=>v+x.to.length-x.raw.length,0);
+ const result=new Uint8Array(bytes.length+delta);
+ let i=0,j=0;
+ for(const q of changes.sort((a,b)=>a.start-b.start)){
+   ensure(q.start>=i&&q.end<=end&&same(q.raw,bytes.subarray(q.start,q.end)));
+   result.set(bytes.subarray(i,q.start),j);j+=q.start-i;result.set(q.to,j);j+=q.to.length;i=q.end;
+ }
+ result.set(bytes.subarray(i),j);new DataView(result.buffer).setUint32(0,end+delta,true);
+ return result;
+}
+
+const saved={13873:["npc_royal_box","0e0000b9440000b1c4895893c3","caja real"]};
+const labels={bishop:"Obispo",actress:"Sra. Encanto · actriz",merchant:"Mercader",astrologer:"Astrólogo",citizen_woman_1:"Aldeana 1",citizen_woman_2:"Aldeana 2",witch:"Bruja",beekeeper:"Apicultor",potter:"Alfarero",shepherd:"Pastor",shepherds_wife:"Esposa del pastor",dig:"Dig",gypsy:"Barón gitano",wood_cutter:"Leñador",miller:"Molinero",blacksmith:"Herrero",farmer:"Granjero",carpenter:"Carpintero",engineer:"Ingeniero","farmers son":"Hijo del granjero",light_keeper:"Farero",inquisitor:"Inquisidor",cultist:"Snake",guard_torch:"Guardia con antorcha",ghost:"Fantasma",hunchback:"Jorobado",satyr:"Sátiro",alice:"Alice",lilya:"Lilya"};
+
+const el=id=>document.getElementById(id);
+const hex=h=>Uint8Array.from(h.match(/../g),x=>parseInt(x,16));
+function xy(raw){
+ if(raw[0]===22)return [0,0];
+ const d=new DataView(raw.buffer,raw.byteOffset,raw.length);
+ return [d.getFloat32(1,true),d.getFloat32(5,true)];
+}
+const fmt=raw=>"("+xy(raw).map(Math.round).join(", ")+")";
+function usable(raw){
+ if(raw.length!==13||raw[0]!==14)return false;
+ const [x,y]=xy(raw);
+ return (x!==0||y!==0)&&Math.hypot(x-15070,y+6194)>1&&Math.abs(x)<100000&&Math.abs(y)<100000;
+}
+function repair(bytes,picks){
+ const rows=inspect(bytes),changes=[];
+ for(const w of rows){
+  if(!picks.has(w.id))continue;
+  const to=picks.get(w.id);
+  ensure(w.affected&&usable(to)&&w.fields.some(v=>!same(v.raw,to)));
+  for(const v of w.fields)changes.push({...v,to});
+ }
+ ensure(changes.length&&changes.length===2*picks.size);
+ const result=spliceFile(bytes,changes),after=inspect(result),reverse=[];
+ ensure(rows.length===after.length);
+ rows.forEach((w,i)=>{
+  ensure(w.id===after[i].id&&w.name===after[i].name);
+  after[i].fields.forEach((p,k)=>{
+   const was=w.fields[k].raw;
+   ensure(same(picks.get(w.id)||was,p.raw));
+   if(picks.has(w.id))reverse.push({...p,to:was});
+  });
+ });
+ ensure(same(spliceFile(result,reverse),bytes));
+ return result;
+}
+let current,version=0,refVersion=0,reference=[],picks=new Map();
+
+const old=w=>people.find(p=>p.name===w.name);
+
+const rank=w=>w.affected?0:w.partial?1:old(w)?2:3;
+
+const messages={"Rescate de PNJ · v6 · Graveyard Keeper": "NPC Rescue · v6 · Graveyard Keeper", "Graveyard Keeper · Comunidad · v6": "Graveyard Keeper · Community · v6", "Rescate de PNJ": "NPC Rescue", "Caja de servicios reales, calavera, zombis y aldeanos. Todo se procesa en tu equipo.": "Royal Services Box, skull, zombies and villagers. All processing stays on your device.", "Cierra el juego y guarda una copia de toda la carpeta.": "Close the game and back up the entire save folder.", "Ranura de la carpeta": "Save slot", "· Elígela antes de abrir la carpeta.": "· Choose the slot before opening the folder.", "Carpeta de guardado": "Save folder", "Elegir carpeta": "Choose folder", "Selecciona la carpeta de Graveyard Keeper. Se leerán solo el .dat de esa ranura y sus respaldos directos. Los archivos se quedan en tu equipo.": "Choose your Graveyard Keeper folder. Only the selected slot’s .dat file and its backups in this folder will be read. Your files stay on your device.", "Partida actual": "Current save", "Elegir archivos sueltos": "Choose individual files", "o arrastrarlos aquí para usar otra ranura.": "or drop them here to use a different slot.", "Activa JavaScript para continuar": "Enable JavaScript to continue", "Para cada ID se prueba primero .backup.1 y después .backup.2. Si el registro ya estaba en cero, se busca en la siguiente copia. Puedes elegir «Sin cambios» para excluirlo. Revisa cada caso antes de descargar. Algunas posiciones pueden ser intencionales.": "For each ID, the tool checks .backup.1 first, then .backup.2 and so on. If the position is already zero, it checks the next backup. Choose “No changes” to skip an entry. Review each suggestion before downloading. Some zero positions may be intentional.", "Respaldos de referencia": "Reference backups", "Puedes cargar uno o más respaldos de la misma partida. Se comparan el nombre interno y el ID. Cambiar de referencia borra la selección.": "Choose one or more backups from the same playthrough. The tool matches internal names and IDs. Changing backups resets your selection.", "Buscar por nombre, código o ID": "Search by name, code or ID", "Buscar PNJ": "Search NPCs", "Descargar copia": "Download copy", "Cómo elegir un destino": "How to choose a destination", "Se muestran las dos posiciones actuales en X e Y, redondeadas. Solo se marca el fallo original si ambas son exactamente (0, 0). Si solo una está en cero, la reparación queda bloqueada.": "Both saved X and Y positions are displayed rounded. Repairs are available only when both positions are exactly (0, 0). If just one is zero, the entry is locked.", "El menú muestra destinos distintos a la posición actual. Cada destino indica el respaldo del que procede. Solo la caja real #13873 incluye una alternativa integrada. No mezcles guardados de partidas distintas, aunque usen la misma ranura.": "The menu shows alternative positions and their source backups. Only the Royal Services Box #13873 has a built-in fallback. Never mix saves from different playthroughs, even if they use the same slot.", "Si varios personajes comparten nombre, verifica su ID. No se ofrecen como destino el origen ni el punto común de retirada (15070, −6194).": "If characters share a name, check their IDs. The origin and the shared holding point (15070, −6194) are excluded as destinations.", "Cómo instalar y probar la copia": "How to install and test the copy", "En Windows pulsa Win + R y pega esta ruta.": "On Windows, press Win + R and paste this path.", "Con el juego cerrado y la carpeta respaldada, busca": "With the game closed and the folder backed up, look for", "en Descargas.": "in Downloads.", "Activa las extensiones de archivo. Renombra la copia a": "Show file extensions. Rename the copy to", "y sustituye solo ese archivo en la carpeta del juego. Conserva el .info y los respaldos.": "and replace only that file in the save folder. Keep the .info file and your backups.", "Comprueba al personaje en su horario antes de volver a guardar. Si algo falla, cierra el juego y recupera el original.": "Check the character during their usual hours before saving again. If anything goes wrong, close the game and restore the original file.", "Herramienta no oficial y experimental. La compatibilidad depende de la versión del guardado. La herramienta no evita futuros atascos.": "Unofficial, experimental tool. Compatibility depends on the save format. Characters may get stuck again.", "Elegir respaldos": "Choose backups", "La estructura del guardado no coincide con la que se puede verificar.": "Unsupported save structure.", "Los identificadores no corresponden a los registros revisados compatibles. Comprueba la carpeta y la ranura.": "No compatible records found. Check the folder and slot.", "El archivo parece incompleto. Vuelve a copiarlo cuando el juego haya terminado de guardar.": "The file appears incomplete. Copy it again after the game finishes saving.", "El tamaño no corresponde al guardado esperado. Selecciona el archivo de datos de la partida.": "Unexpected save size. Choose the save data file.", "El tamaño de una sección es incompatible con este lector.": "This reader cannot handle the size of a section in this file.", "No se reconoce el encabezado. Usa el guardado .dat completo, sin comprimir.": "Unrecognized header. Choose the complete, uncompressed .dat file.", "La tabla de textos del guardado está incompleta o tiene una codificación desconocida.": "The save’s string table is incomplete or uses an unknown encoding.", "Una referencia de texto queda fuera de la tabla.": "A text reference is outside the string table.", "Hay un campo desconocido (": "Unknown field (", ") en la posición ": ") at offset ", ". No se hicieron cambios.": ". No changes were made.", "Falta una posición verificable de ": "Missing a verifiable position for ", "Caja de servicios reales": "Royal Services Box", "Zombi trabajador": "Zombie worker", "Garret / Gerry · calavera": "Gerry · skull", "Calavera parlante": "Talking skull", "Zombi de la morgue": "Morgue zombie", "Burro": "Donkey", "Se moverán ": "Selected entries · ", "Elige un destino solo para quien siga atascado. La copia cambiará sus dos posiciones.": "Choose a destination only for an entry that is still stuck. The copy will update both positions.", " registros revisados · ": " records checked · ", " con ambas posiciones en cero": " with both positions at zero", "Solo consulta. Elige tu .dat actual arriba para poder repararlo.": "Read-only backup. Choose your current .dat above to repair it.", "Revisa los destinos antes de descargar. Solo se sugieren cambios si ambas posiciones están en cero. Para la caja se usa el destino integrado (1480, −1416) si falta una referencia válida.": "Review destinations before downloading. Changes are suggested only if both positions are zero. The box uses the built-in position (1480, −1416) if no valid backup position is available.", "Solo una en cero": "One position at zero", "Ambas en cero": "Both at zero", "Destino de ": "Destination for ", "Sin cambios": "No changes", "Sugerencia · ": "Suggested · ", "Integrado · ": "Built-in · ", "caja real": "Royal Services Box", "Se usará la posición integrada de la caja.": "The built-in box position is available.", "Solo consulta": "Read only", "Cambio bloqueado": "Change blocked", "Falta un respaldo válido": "Valid backup needed", "Fuera del origen": "Away from origin", "Elige 1.dat, otro .dat o un respaldo .dat.backup.1. El .info y los registros no contienen la partida completa.": "Choose 1.dat, another .dat or a .dat.backup.1 file. The .info file and logs do not contain the full save.", "El tamaño no corresponde al formato esperado.": "File size does not match the expected format.", "Revisando…": "Checking…", "No se pudo abrir la partida": "Could not open the save", "Comprueba que se haya copiado el archivo completo.": "Make sure the entire file was copied.", "Comparando respaldos…": "Comparing backups…", " · otra ranura, omitido": " · different slot, skipped", " coincidencias": " matches", " · no se pudo leer": " · could not read", " reparaciones sugeridas. Revisa la selección.": " suggested repairs. Review your selection.", "Elige una sola partida .dat junto a sus respaldos": "Choose one .dat save and its backups", "Por ejemplo, 1.dat, 1.dat.backup.1 y 1.dat.backup.2.": "For example, 1.dat, 1.dat.backup.1 and 1.dat.backup.2.", "Hay varias copias de ": "Multiple copies of ", "Revisa la ranura y la carpeta": "Check the slot and folder", "Elige la carpeta que contiene directamente el archivo de esa ranura o selecciona los archivos sueltos. Los respaldos por sí solos sirven para consulta.": "Select the folder directly containing the slot file or choose individual files. Backups alone are read-only.", " · Sin respaldos en esta carpeta": " · No backups in this folder", " · Respaldos encontrados ": " · Backups found ", "Vuelve a elegir la carpeta": "Choose the folder again", "Se revisará la ranura seleccionada.": "The selected slot will be checked.", "Copia verificada · ": "Verified copy · ", "No se pudo verificar la copia. El original está intacto.": "Could not verify the copy. Your original is unchanged.", "Esperando tu guardado": "Waiting for your save", "Se comprobarán las dos posiciones de los PNJ y de la caja de servicios reales. Tu archivo original queda intacto.": "The tool checks both positions of NPCs and the Royal Services Box. Your original file stays untouched.", "Capitán": "Captain", "Sra. Chain": "Ms. Chain", "Guardia": "Guard", "Obispo": "Bishop", "Sra. Encanto · actriz": "Ms. Charm · actress", "Mercader": "Merchant", "Astrólogo": "Astrologer", "Aldeana 1": "Villager 1", "Aldeana 2": "Villager 2", "Bruja": "Witch", "Apicultor": "Beekeeper", "Alfarero": "Potter", "Pastor": "Shepherd", "Esposa del pastor": "Shepherd’s wife", "Barón gitano": "Gypsy Baron", "Leñador": "Woodcutter", "Molinero": "Miller", "Herrero": "Blacksmith", "Granjero": "Farmer", "Carpintero": "Carpenter", "Ingeniero": "Engineer", "Hijo del granjero": "Farmer’s son", "Farero": "Lighthouse keeper", "Inquisidor": "Inquisitor", "Guardia con antorcha": "Torch guard", "Fantasma": "Ghost", "Jorobado": "Hunchback", "Sátiro": "Satyr", "Aldeano": "Villager", "Campesino": "Peasant"};
+let language="es";
+function tr(text){return language==="en"&&Object.hasOwn(messages,text)?messages[text]:text}
+function translateError(text){
+ if(language==="es")return text;
+ if(text.startsWith("Hay un campo desconocido ("))return text.replace("Hay un campo desconocido (","Unknown field (").replace(") en la posición ",") at offset ").replace(". No se hicieron cambios.",". No changes were made.");
+ if(text.startsWith("Falta una posición verificable de "))return text.replace("Falta una posición verificable de ","Missing a verifiable position for ");
+ return tr(text);
+}
+const bindings=new Map();
+function bind(id,fn){bindings.set(id,fn);el(id).textContent=fn()}
+function copyName(name){return name.replace(/\.dat$/i,language==="en"?"_repaired.dat":"_reparado.dat")}
+const fixed=[];
+function collectText(){
+ const walk=document.createTreeWalker(document.documentElement,NodeFilter.SHOW_TEXT);
+ while(walk.nextNode()){
+  const node=walk.currentNode,original=node.nodeValue,key=original.trim();
+  if(node.parentElement.closest("script,style,#status,#info,#meta,#out,#target,#source,#result,#summary"))continue;
+  if(Object.hasOwn(messages,key))fixed.push(()=>node.nodeValue=original.replace(key,tr(key)));
+ }
+ for(const input of document.querySelectorAll("[placeholder],[aria-label]")){
+  for(const attr of ["placeholder","aria-label"]){
+   const original=input.getAttribute(attr);
+   if(original&&Object.hasOwn(messages,original))fixed.push(()=>input.setAttribute(attr,tr(original)));
+  }
+ }
+}
+function switchLanguage(next){
+ language=next;
+ document.documentElement.lang=next;
+ for(const code of ["es","en"])el(code).setAttribute("aria-pressed",String(code===next));
+ fixed.forEach(update=>update());
+ const result=bindings.get("result");
+ if(current&&!el("panel").hidden&&!el("list").hidden){
+  const query=el("search").value,scroll=el("list").scrollTop;
+  render(new Map(picks));
+  el("search").value=query;el("search").oninput();el("list").scrollTop=scroll;
+  if(result)bindings.set("result",result);
+ }
+ if(!result?.())el("out").textContent=copyName(el("target").textContent);
+ for(const [id,fn] of bindings)el(id).textContent=fn();
+ try{localStorage.setItem("gk-rescue-language",next)}catch{}
+}
+function title(w){
+ if(w.name==="npc_royal_box")return tr("Caja de servicios reales");
+ if(w.name.startsWith("worker_zombie_"))return tr("Zombi trabajador");
+ if(w.name.startsWith("crafting_skull_"))return tr("Garret / Gerry · calavera");
+ if(w.name==="talking_skull")return tr("Calavera parlante");
+ if(w.name==="zombie_in_mortuary")return tr("Zombi de la morgue");
+ if(w.name==="donkey")return tr("Burro");
+ const key=w.name.slice(4);
+ return tr(old(w)?.label||labels[key])||key.replace(/^guard/,tr("Guardia")).replace(/^citizen/,tr("Aldeano")).replace(/^redneck/,tr("Campesino")).replaceAll("_"," ");
+}
+function refresh(){
+ el("make").disabled=!picks.size;
+ el("summary").textContent=picks.size?tr("Se moverán ")+picks.size+" · "+current.rows.filter(w=>picks.has(w.id)).map(w=>title(w)+" #"+w.id+" → "+fmt(picks.get(w.id))).join(" · "):tr("Elige un destino solo para quien siga atascado. La copia cambiará sus dos posiciones.");
+ bind("result",()=>"");
+}
+const normalize=s=>s.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"");
+el("search").oninput=()=>{
+ for(const row of el("list").children)row.hidden=!normalize(row.firstChild.textContent).includes(normalize(el("search").value.trim()));
+};
+function render(keep=null){
+ el("list").hidden=false;picks.clear();refresh();el("list").replaceChildren();el("search").value="";
+ const {rows,backup}=current;
+ const total=rows.filter(w=>w.affected).length;
+ el("state").className=total?"alert":"good";
+ bind("status",()=>rows.length+tr(" registros revisados · ")+total+tr(" con ambas posiciones en cero"));
+ bind("info",()=>backup?tr("Solo consulta. Elige tu .dat actual arriba para poder repararlo."):tr("Revisa los destinos antes de descargar. Solo se sugieren cambios si ambas posiciones están en cero. Para la caja se usa el destino integrado (1480, −1416) si falta una referencia válida."));
+ el("panel").hidden=false;
+ el("donor").hidden=el("controls").hidden=backup;
+ for(const w of [...rows].sort((a,b)=>rank(a)-rank(b))){
+  const row=document.createElement("div"),left=document.createElement("div"),select=document.createElement("select");
+  row.className="entry"+(w.affected||w.partial?" warn":"");
+  function line(tag,text){const node=document.createElement(tag);node.textContent=text;left.append(node)}
+  line("b",title(w));line("small",w.name+" · #"+w.id);
+  line("small",w.fields.map(p=>fmt(p.raw)).join(" / "));
+  if(w.affected||w.partial)line("b",w.partial?tr("Solo una en cero"):tr("Ambas en cero"));
+
+  const options=[];
+  function add(label,raw){
+   if(!w.affected||!usable(raw)||w.fields.every(v=>same(v.raw,raw))||options.some(r=>same(r,raw)))return;
+   options.push(raw);select.add(new Option(label+" "+fmt(raw),String(options.length)));
+  }
+  select.required=true;select.setAttribute("aria-label",tr("Destino de ")+title(w)+" "+w.id);
+  select.add(new Option(tr("Sin cambios"),""));
+  const s=saved[w.id];
+  for(const source of reference){
+   const r=source.map.get(w.id);
+   if(r?.name===w.name&&same(r.fields[0].raw,r.fields[1].raw))add(source.name,r.fields[0].raw);
+  }
+  const live=options.length;
+  if(live&&w.affected)line("small",tr("Sugerencia · ")+select.options[1].textContent);
+
+
+  if(s?.[0]===w.name)add(tr("Integrado · ")+tr(s[2]),hex(s[1]));
+
+  select.onchange=()=>{if(select.value)picks.set(w.id,options[+select.value-1]);else picks.delete(w.id);refresh()};
+  const boxFallback=!live&&w.id===13873&&w.name==="npc_royal_box"&&options.length>0;
+  if(boxFallback&&w.affected)line("small",tr("Se usará la posición integrada de la caja."));
+  if((live||boxFallback)&&w.affected&&!backup){
+   const idx=keep?options.findIndex(v=>keep.has(w.id)&&same(v,keep.get(w.id))):0;
+   if(idx>=0){select.value=String(idx+1);picks.set(w.id,options[idx])}else select.value="";
+  }
+  row.append(left);
+  if(backup||w.partial||!options.length){
+   const msg=document.createElement("small");msg.textContent=backup?tr("Solo consulta"):w.partial?tr("Cambio bloqueado"):w.affected?tr("Falta un respaldo válido"):tr("Fuera del origen");row.append(msg);
+  }else row.append(select);
+  el("list").append(row);
+ }
+ el("list").scrollTop=0;refresh();
+}
+async function read(f){
+ ensure(/\.dat(?:\.backup(?:\.\d+)?)?$/i.test(f.name),"Elige 1.dat, otro .dat o un respaldo .dat.backup.1. El .info y los registros no contienen la partida completa.");
+ ensure(f.size>1000000&&f.size<=32*MB,"El tamaño no corresponde al formato esperado.");
+ const bytes=new Uint8Array(await f.arrayBuffer());
+ return {bytes,rows:inspect(bytes)};
+}
+async function review(f){
+ if(!f)return;
+ const ticket=++version;refVersion++;reference=[];current=null;
+ bind("source",()=>"");el("panel").hidden=true;el("install").open=el("donor").open=false;
+ bind("meta",()=>f.name+" · "+(f.size/MB).toFixed(2)+" MB");
+ bind("status",()=>tr("Revisando…"));bind("info",()=>"");
+ try{
+  const data=await read(f);if(ticket!==version)return;
+  current={...data,backup:/\.backup/i.test(f.name)};
+  el("out").textContent=copyName(f.name);el("target").textContent=f.name;
+  render();
+ }catch(e){
+  if(ticket!==version)return;
+  current=null;el("panel").hidden=true;el("state").className="error";
+  bind("status",()=>tr("No se pudo abrir la partida"));bind("info",()=>e instanceof SaveError?translateError(e.message):tr("Comprueba que se haya copiado el archivo completo."));
+ }
+}
+
+function backupNumber(f){return Number(f.name.match(/\.backup\.(\d+)$/i)?.[1]||0)}
+async function donors(files,auto=false){
+ if(!current||current.backup||!files.length)return;
+ const ticket=++refVersion;reference=[];render();el("controls").hidden=true;el("list").hidden=true;
+ bind("source",()=>tr("Comparando respaldos…"));el("donor").open=true;
+ const notes=[],sources=[];
+ const base=el("target").textContent.toLowerCase();
+ files.sort((a,b)=>backupNumber(a)-backupNumber(b)||b.lastModified-a.lastModified);
+ for(const f of files){
+  if(ticket!==refVersion)return;
+  if((auto||/\.backup/i.test(f.name))&&!f.name.toLowerCase().startsWith(base+".backup")){
+   notes.push(()=>f.name+tr(" · otra ranura, omitido"));continue;
+  }
+  try{
+   const data=await read(f);if(ticket!==refVersion)return;
+   const map=new Map(data.rows.map(w=>[w.id,w]));
+   const matches=current.rows.filter(w=>map.get(w.id)?.name===w.name).length;
+   notes.push(()=>f.name+" · "+matches+tr(" coincidencias"));
+   if(matches)sources.push({name:f.name,map});
+  }catch(e){notes.push(()=>f.name+tr(" · no se pudo leer"))}
+ }
+ if(ticket!==refVersion)return;
+ reference=sources;render();
+ const suggested=picks.size;bind("source",()=>notes.map(n=>n()).join("  /  ")+" · "+suggested+tr(" reparaciones sugeridas. Revisa la selección."));
+}
+async function batch(files){
+ if(!files.length)return;
+ if(files.length===1)return review(files[0]);
+ const main=files.filter(f=>/\.dat$/i.test(f.name));
+ if(main.length!==1){
+  version++;refVersion++;current=null;el("panel").hidden=true;bind("meta",()=>"");
+  bind("status",()=>tr("Elige una sola partida .dat junto a sus respaldos"));
+  bind("info",()=>tr("Por ejemplo, 1.dat, 1.dat.backup.1 y 1.dat.backup.2."));return;
+ }
+ const ticket=version+1;
+ await review(main[0]);if(ticket===version&&current)await donors(files.filter(f=>f!==main[0]),true);
+}
+async function readFolder(files){
+ const number=el("slot").value;
+ const target=number+".dat";
+ const slot=files.filter(f=>/^[1-9][0-9]*$/.test(number)&&(!f.webkitRelativePath||f.webkitRelativePath.split("/").length===2)&&f.name.toLowerCase().startsWith(target)&&/^[0-9]+\.dat(?:\.backup(?:\.\d+)?)?$/i.test(f.name));
+ const main=slot.filter(f=>f.name.toLowerCase()===target);
+ if(main.length!==1){
+  version++;refVersion++;current=null;reference=[];picks.clear();
+  el("panel").hidden=true;bind("meta",()=>"");el("state").className="error";el("install").open=false;
+  bind("status",()=>main.length?tr("Hay varias copias de ")+target:tr("Revisa la ranura y la carpeta"));
+  bind("info",()=>tr("Elige la carpeta que contiene directamente el archivo de esa ranura o selecciona los archivos sueltos. Los respaldos por sí solos sirven para consulta."));
+  return;
+ }
+ const ticket=version+1;
+ await batch(slot);
+ if(ticket===version&&current){
+ const baseMeta=el("meta").textContent, count=slot.length-1;
+ bind("meta",()=>baseMeta+(count?tr(" · Respaldos encontrados ")+count:tr(" · Sin respaldos en esta carpeta")));
+}
+}
+el("slot").onchange=()=>{
+ version++;refVersion++;current=null;reference=[];picks.clear();bind("meta",()=>"");
+ el("panel").hidden=true;el("install").open=false;bind("status",()=>tr("Vuelve a elegir la carpeta"));bind("info",()=>tr("Se revisará la ranura seleccionada."));
+};
+el("folder").onchange=function(){const files=[...this.files];this.value="";return readFolder(files)};
+el("file").onchange=function(){batch([...this.files]);this.value=""};
+el("ref").onchange=function(){const files=[...this.files];this.value="";return donors(files)};
+document.addEventListener("dragover",e=>{e.preventDefault();el("drop").classList.add("over")});
+document.addEventListener("dragleave",()=>el("drop").classList.remove("over"));
+document.addEventListener("drop",e=>{e.preventDefault();el("drop").classList.remove("over");batch([...e.dataTransfer.files])});
+el("make").onclick=()=>{
+ if(!current||current.backup||!picks.size)return;
+ try{
+  const result=repair(current.bytes,picks),a=document.createElement("a");
+  const url=URL.createObjectURL(new Blob([result],{type:"application/octet-stream"}));
+  a.href=url;a.download=el("out").textContent;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),60000);
+  const downloaded=a.download;bind("result",()=>tr("Copia verificada · ")+downloaded);el("install").open=true;
+ }catch(e){bind("result",()=>tr("No se pudo verificar la copia. El original está intacto."));}
+};
+bind("status",()=>tr("Esperando tu guardado"));
+bind("info",()=>tr("Se comprobarán las dos posiciones de los PNJ y de la caja de servicios reales. Tu archivo original queda intacto."));
+collectText();
+el("es").onclick=()=>switchLanguage("es");
+el("en").onclick=()=>switchLanguage("en");
+let initial=(navigator.language||"").toLowerCase().startsWith("es")?"es":"en";
+try{const pref=localStorage.getItem("gk-rescue-language");if(["es","en"].includes(pref))initial=pref}catch{}
+switchLanguage(initial);
+</script></body></html>

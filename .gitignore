@@ -1,0 +1,6 @@
+*.dat
+*.dat.backup*
+*.info
+*.log
+*.zip
+.DS_Store
