@@ -26,7 +26,7 @@ Recupera posiciones de PNJ, zombis trabajadores y la caja de servicios reales cu
 This experimental, unofficial tool restores positions for supported NPCs, worker zombies and the Royal Services Box when both saved X/Y positions are (0, 0). Use **English** or **Español** at the top to switch languages without losing your selection. The page remembers your language if browser storage is available. The standalone HTML runs locally and makes no network requests.
 
 1. Close the game and back up the entire save folder elsewhere.
-2. Download and open `index.html`. Set **Save slot** (default 1), then click **Choose folder**. Select the folder containing the active .dat file and its numbered backups. **Choose individual files** selects individual files instead.
+2. Download and open `index.html` or use this link https://gamernyxta.github.io/Graveyard-Keeper-NPC-Rescue/. Set **Save slot** (default 1), then click **Choose folder**. Select the folder containing the active .dat file and its numbered backups. **Choose individual files** selects individual files instead.
 3. Review the proposed changes. Choose **No changes** to skip any entry. Only use backups from the same playthrough. Zero coordinates can be intentional.
 4. Click **Download copy**. Rename the download to the original slot filename, such as `1.dat`. Replace only that file while the game is closed. Keep the original backup.
 5. Check the result in game before saving. Restore the original if needed.
