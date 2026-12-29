@@ -7,7 +7,7 @@ Recupera posiciones de PNJ, zombis trabajadores y la caja de servicios reales cu
 ## Uso
 
 1. Cierra el juego. Copia la carpeta completa fuera del directorio de guardado. En Windows, prueba con `%USERPROFILE%\AppData\LocalLow\Lazy Bear Games\Graveyard Keeper`.
-2. Descarga `index.html` y ábrelo con un navegador de escritorio. Usa **Español** o **English** para cambiar de idioma sin perder la selección. Si el navegador lo permite, se recuerda el idioma en este dispositivo. Si el navegador muestra un aviso de subida al elegir una carpeta, el HTML procesa los archivos localmente. También puedes seleccionar archivos sueltos.
+2. Descarga `index.html` y ábrelo con un navegador de escritorio, o utiliza el siguiente link https://gamernyxta.github.io/Graveyard-Keeper-NPC-Rescue/. Usa **Español** o **English** para cambiar de idioma sin perder la selección. Si el navegador lo permite, se recuerda el idioma en este dispositivo. Si el navegador muestra un aviso de subida al elegir una carpeta, el HTML procesa los archivos localmente. También puedes seleccionar archivos sueltos.
 3. Indica la ranura (1 por defecto) y pulsa **Elegir carpeta**. Para la ranura 1, debe contener directamente `1.dat`. Se revisan sus respaldos numerados en orden, empezando por `1.dat.backup.1`. Otras ranuras y subcarpetas se omiten.
 4. Revisa cada sugerencia. Excluye con **Sin cambios** los personajes que funcionan bien. No mezcles partidas distintas. Un mismo nombre e ID no garantiza que dos archivos sean de la misma partida.
 5. Pulsa **Descargar copia**. Con el juego cerrado, renombra la descarga al nombre original de la ranura y reemplaza solo el archivo .dat. Conserva .info y los respaldos.
