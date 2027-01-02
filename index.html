@@ -3,7 +3,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
-<title>Rescate de PNJ · v6 · Graveyard Keeper</title>
+<title>Rescate de PNJ · v7 · Graveyard Keeper</title>
 <style>
 *{box-sizing:border-box}body{margin:0;background:#f4eedf;color:#1d342e;font:16px/1.5 "Segoe UI",system-ui,sans-serif;--ink:#153d35;--green:#19604c;--line:#e4ddcc;--muted:#52635a;--paper:#fffdf7}
 main{width:min(716px,100%);margin:auto;padding:26px 16px 32px}article{border:1px solid #ddd4bf;border-radius:19px;box-shadow:0 8px 24px #513e1610;overflow:hidden;background:var(--paper)}
@@ -18,10 +18,6 @@ button:disabled{background:#e0e6df;color:#57645d;cursor:default}button:hover:not
 .note,footer,#meta,#result{font-size:14px;color:var(--muted)}#meta{word-break:break-word;margin:12px 0 0}
 #status{font-size:19px;font-weight:700;line-height:1.3;margin:0}#info{font-size:15px;margin-top:5px}
 #state{border-left:4px solid #91a193;padding-left:13px}#state.good{border-color:#34875e}#state.alert{border-color:#c78725}#state.error{border-color:#bc5038;color:#8c331f}
-.row{display:flex;align-items:center;gap:9px;border-top:1px solid #e8e2d4;padding:9px 0;font-size:15px}.row:first-child{margin-top:16px}.row:last-child{border-bottom:1px solid #e8e2d4}
-.row input{width:18px;height:18px;margin:0 1px;accent-color:var(--green);flex:none}.row .dot{width:20px;flex:none;color:#477a64;display:inline-grid;place-items:center}
-.row span:last-child{margin-left:auto;text-align:right;font-size:14px;color:var(--muted)}
-.row.warn span:last-child{font-weight:650;color:#98431f}label.row{cursor:pointer}.row.warn .dot{color:#98431f}
 #controls{margin-top:15px}#controls .note{margin-bottom:11px}#result{margin-top:10px;font-weight:600;color:var(--green)}
 details{border-top:1px solid var(--line);padding:13px 26px}details[open]{padding-bottom:20px}
 summary{font-weight:660;cursor:pointer;color:var(--ink)}details p,li{font-size:15px}ol{margin:9px 0 2px;padding-left:22px}li{margin:7px 0}
@@ -43,58 +39,115 @@ select,#search{background:white;border:1px solid #bccbbf;border-radius:6px;font:
 #languages button[aria-pressed=false]:hover{background:#e3efe3}
 #ref{display:block}#refLabel{cursor:pointer;text-decoration:underline;color:var(--green)}
 #ref:focus-visible+label{outline:3px solid #bf672c}
+#drop{display:grid;grid-template-columns:1.18fr 1fr;gap:0;text-align:center;margin:0;padding:0;background:#f6f8f1;border:1px dashed #95ab96;border-radius:12px}
+.pick{padding:22px 12px 16px;display:flex;flex-direction:column;align-items:center;gap:10px;justify-content:flex-start}
+.pick+.pick{border-left:1px solid var(--line)}
+.pick .note{margin:0;line-height:1.4}
+.actions,.slot,.finish,#tools,.toggle{display:flex;align-items:center;gap:12px}
+.slot,.toggle{font-size:14px;gap:6px;white-space:nowrap;cursor:pointer}
+#slot{font:inherit;background:white;color:inherit;border:1px solid #a7bbad;border-radius:6px;width:60px;padding:9px 4px 9px 9px}
+.alt{background:transparent;color:var(--green);box-shadow:inset 0 0 0 1px var(--green);min-width:144px}
+.alt:hover{color:white}
+.inline{padding:0;margin:14px 0 0;font-size:14px;border:0}
+.inline[open]{padding-bottom:0}
+.inline p{font-size:14px;color:var(--muted);overflow-wrap:anywhere}
+#meta:empty,#result:empty,#info:empty{display:none}
+#ref{position:absolute;width:1px;height:1px;opacity:0}
+#refLabel{display:inline-block;font-weight:600;padding:4px 0}
+#tools{margin:4px 0}
+#all{accent-color:var(--green);width:17px;height:17px}
+#list{max-height:46vh;padding:0}
+.entry{padding:12px;gap:10px;grid-template-columns:minmax(0,1fr) minmax(0,53%);border-radius:6px}
+.entry:has(select:valid){box-shadow:inset 3px 0 var(--green)}
+.entry b{font-size:16px;overflow-wrap:anywhere}
+.entry small{font-size:13px}
+.entry details,.entry details[open]{border:0;padding:0;margin:3px 0 0}
+.entry summary{font-size:12px;color:var(--muted);font-weight:500}
+.entry select{padding:10px 6px;text-overflow:ellipsis}
+.finish{justify-content:space-between}
+#summary{font-size:14px;margin:0;color:var(--muted)}
+#controls{padding-bottom:0}
+#languages button{width:auto}
+#result{overflow-wrap:anywhere}
+@media(max-width:670px){#drop{grid-template-columns:1fr}.pick+.pick{border-left:0;border-top:1px solid var(--line)}.pick{padding:15px;gap:6px}.actions{width:100%;justify-content:center;flex-wrap:wrap}.actions .btn{width:auto}.entry{grid-template-columns:1fr}.finish{flex-direction:column;gap:7px}.finish button{width:100%}#search{font-size:14px}}
 </style></head>
-<body><main>
+<body><main><noscript>Activa JavaScript para abrir la partida. Enable JavaScript to open your save.</noscript>
 <nav id="languages" aria-label="Idioma / Language"><button lang="es" type="button" id="es" aria-pressed="true">Español</button><button lang="en" type="button" id="en" aria-pressed="false">English</button></nav>
 <article>
 <header>
 <svg viewBox="0 0 32 40" aria-hidden="true" shape-rendering="crispEdges">
-<path fill="#edb654" d="M13 0h6v2h3v7h-3V3h-6v6h-3V2h3zM8 8h16v3h3v3h3v3H2v-3h3v-3h3zM5 18h22v15h3v3h-5v3H7v-3H2v-3h3z"/>
+<path fill="#edb654" d="M13 0h6v2h3v7h-3V3h-6v7h-3V2h3zM8 8h16v3h3v3h3v3H2v-3h3v-3h3zM5 18h22v15h3v3h-5v3H7v-3H2v-3h3z"/>
 <path fill="#a25b27" d="M5 14h22v2H5zM5 34h22v2H5zM8 17h16v16H8z"/>
 <path fill="#ffe1a3" d="M10 18h12v14H10zM9 10h7v2H9zM7 34h8v1H7z"/>
-<path fill="#d17d2f" d="M14 32v-3h-2v-4h2v-2h2v-4h2v6h2v6h-2v3z"/>
+<path fill="#d17d2f" d="M14 32v-3h-2v-4h2v-2h2v-4h2v7h2v7h-2v3z"/>
 <path fill="#fffad6" d="M14 31v-4h2v-2h1v3h1v3z"/>
 </svg>
-<div><div class="kicker">Graveyard Keeper · Comunidad · v6</div>
-<h1>Rescate de PNJ</h1><p>Caja de servicios reales, calavera, zombis y aldeanos. Todo se procesa en tu equipo.</p></div></header>
-<section id="choose"><strong>Cierra el juego y guarda una copia de toda la carpeta.</strong>
-<label style="display:block;margin-top:14px" class="note">Ranura de la carpeta <input id="slot" type="number" min="1" step="1" value="1" style="width:72px;font:inherit;padding:5px"> · Elígela antes de abrir la carpeta.</label><div id="drop"><input id="folder" type="file" webkitdirectory multiple aria-label="Carpeta de guardado"><label class="btn" for="folder">Elegir carpeta</label><span class="note">Selecciona la carpeta de Graveyard Keeper. Se leerán solo el .dat de esa ranura y sus respaldos directos. Los archivos se quedan en tu equipo.</span></div>
-<p class="note" style="margin-top:12px"><input id="file" type="file" multiple aria-label="Partida actual"><label style="cursor:pointer;text-decoration:underline;font-weight:600" for="file">Elegir archivos sueltos</label> o arrastrarlos aquí para usar otra ranura.</p><p id="meta"></p></section>
-<section><div id="state" role="status"><h2 id="status">Activa JavaScript para continuar</h2><p id="info"></p></div>
-<div id="panel" hidden>
-<p class="note">Para cada ID se prueba primero .backup.1 y después .backup.2. Si el registro ya estaba en cero, se busca en la siguiente copia. Puedes elegir «Sin cambios» para excluirlo. Revisa cada caso antes de descargar. Algunas posiciones pueden ser intencionales.</p>
-<details id="donor"><summary>Respaldos de referencia</summary>
-<p>Puedes cargar uno o más respaldos de la misma partida. Se comparan el nombre interno y el ID. Cambiar de referencia borra la selección.</p>
-<input type="file" multiple id="ref" style="position:absolute;width:1px;height:1px;opacity:0" aria-label="Elegir respaldos"><label for="ref" id="refLabel">Elegir respaldos</label><p id="source" role="status"></p></details>
-<input type="search" id="search" placeholder="Buscar por nombre, código o ID" aria-label="Buscar PNJ">
-<div id="list"></div>
-<div id="controls"><p class="note" id="summary"></p>
-<button id="make" disabled>Descargar copia</button><p id="result" role="status"></p></div></div></section>
-<details><summary>Cómo elegir un destino</summary>
-<p>Se muestran las dos posiciones actuales en X e Y, redondeadas. Solo se marca el fallo original si ambas son exactamente (0, 0). Si solo una está en cero, la reparación queda bloqueada.</p>
-<p>El menú muestra destinos distintos a la posición actual. Cada destino indica el respaldo del que procede. Solo la caja real #13873 incluye una alternativa integrada. No mezcles guardados de partidas distintas, aunque usen la misma ranura.</p>
-<p>Si varios personajes comparten nombre, verifica su ID. No se ofrecen como destino el origen ni el punto común de retirada (15070, −6194).</p></details>
-<details id="install"><summary>Cómo instalar y probar la copia</summary>
-<p>En Windows pulsa Win + R y pega esta ruta.</p>
+<div><div class="kicker">Graveyard Keeper · v7</div>
+<h1>Rescate de PNJ</h1></div></header>
+<section id="choose">
+<p style="margin:0 0 16px"><strong>Cierra el juego y conserva una copia del archivo actual antes de reemplazarlo.</strong></p>
+<div id="drop">
+<div class="pick">
+<div class="actions">
+<input id="folder" type="file" webkitdirectory multiple aria-label="Carpeta de guardado"><label class="btn" for="folder">Elegir carpeta</label>
+<label class="slot">Ranura <input id="slot" type="number" min="1" step="1" value="1"></label>
+</div>
+<p class="note">Abre la partida con sus respaldos.</p>
+</div>
+<div class="pick">
+<input id="file" type="file" multiple aria-label="Partida actual"><label class="btn alt" for="file">Abrir .dat</label>
+<p class="note">Arrastra aquí tu .dat, con o sin respaldos.</p>
+</div>
+</div>
+<p id="meta"></p>
+<details class="inline"><summary>¿Dónde está mi partida?</summary>
+<p>En Windows, pulsa Win + R y pega esta ruta.</p>
 <code>%USERPROFILE%\AppData\LocalLow\Lazy Bear Games\Graveyard Keeper</code>
-<ol><li>Con el juego cerrado y la carpeta respaldada, busca <b id="out">1_reparado.dat</b> en Descargas.</li>
-<li>Activa las extensiones de archivo. Renombra la copia a <b id="target">1.dat</b> y sustituye solo ese archivo en la carpeta del juego. Conserva el .info y los respaldos.</li>
-<li>Comprueba al personaje en su horario antes de volver a guardar. Si algo falla, cierra el juego y recupera el original.</li></ol></details>
-</article><footer>Herramienta no oficial y experimental. La compatibilidad depende de la versión del guardado. La herramienta no evita futuros atascos.</footer></main><script>
+<p>Si juegas en la ranura 1, busca 1.dat.</p></details>
+</section>
+<section id="review" hidden>
+<div id="state" role="status"><h2 id="status"></h2><p id="info"></p></div>
+<div id="panel" hidden>
+<div id="tools">
+<input type="search" id="search" placeholder="Buscar por nombre o ID" aria-label="Buscar PNJ">
+<label class="toggle"><input type="checkbox" id="all">Ver todos</label>
+</div>
+<div id="list"></div><p class="note" id="empty" hidden>Sin resultados.</p>
+<details id="donor" class="inline"><summary>Respaldos</summary>
+<p id="source"></p>
+<p>Usa copias de esta misma partida. Al cambiarlas se reinicia la selección.</p>
+<input type="file" multiple id="ref" aria-label="Elegir respaldos"><label for="ref" id="refLabel">Elegir respaldos</label></details>
+<div id="controls">
+<div class="finish"><p id="summary" aria-live="polite"></p><button id="make" disabled>Descargar copia</button></div>
+<p id="result" role="status"></p>
+</div></div></section>
+<details id="install"><summary>Cómo usar la copia</summary>
+<ol><li>Cierra el juego y guarda el original en otra carpeta.</li>
+<li>Renombra <b id="out">1_reparado.dat</b> a <b id="target">1.dat</b> y reemplaza solo ese archivo.</li>
+<li>Abre la partida y revisa los cambios antes de guardar.</li></ol></details>
+<details><summary>¿Cuándo necesito un respaldo?</summary>
+<p>Los zombis y los PNJ que se desplazan necesitan una copia anterior de tu partida.</p>
+<p>Horadric, el capitán, Vagner, el barón gitano, el leñador, siete guardias y la caja de servicios reales tienen una posición fija. Para Gerry puedes elegir una posición manualmente.</p>
+<p>Si hay varios respaldos, se revisa primero .backup.1 y luego .backup.2.</p></details>
+<details><summary>¿Por qué no puedo mover a un personaje?</summary>
+<p>Solo se pueden cambiar personajes con las dos posiciones en (0, 0). Algunos desaparecen por su horario o por una misión.</p>
+<p>Si falta un destino, añade un respaldo en el que el personaje esté en su sitio.</p></details>
+</article><footer>Los archivos se procesan en tu dispositivo.</footer></main>
+<script>
 "use strict";
 const people=[["Horadric","npc_tavern owner"],["Capitán","npc_captain"],["Vagner","npc_actor"],["Sra. Chain","npc_mrs chain"],["Guardia","npc_guard_2"]].map(([label,name])=>({label,name}));
 const MB=1024*1024;
 const same=(a,b)=>a.length===b.length&&a.every((v,i)=>v===b[i]);
 class SaveError extends Error {}
-function ensure(ok,msg="La estructura del guardado no coincide con la que se puede verificar."){if(!ok)throw new SaveError(msg)}
-const mismatch="Los identificadores no corresponden a los registros revisados compatibles. Comprueba la carpeta y la ranura.";
+function ensure(ok,msg="No se reconoce el formato de la partida."){if(!ok)throw new SaveError(msg)}
+const mismatch="No se reconocen los personajes de esta partida.";
 const incomplete="El archivo parece incompleto. Vuelve a copiarlo cuando el juego haya terminado de guardar.";
 function inspect(bytes){
- ensure(bytes.length>1000000 && bytes.length<=32*MB,"El tamaño no corresponde al guardado esperado. Selecciona el archivo de datos de la partida.");
+ ensure(bytes.length>1000000 && bytes.length<=32*MB,"Comprueba que el archivo .dat esté completo.");
  const d=new DataView(bytes.buffer,bytes.byteOffset,bytes.length);
  let pos=0,limit=bytes.length;
  function word(){ensure(pos+4<=limit,incomplete);const v=d.getUint32(pos,true);pos+=4;return v}
- function count(){const v=word();ensure(v<=1000000,"El tamaño de una sección es incompatible con este lector.");return v}
+ function count(){const v=word();ensure(v<=1000000,"No se pudo leer una sección de la partida.");return v}
  const offset=word();
  ensure(offset>84&&offset<=bytes.length-4&&d.getUint32(16,true)===1,"No se reconoce el encabezado. Usa el guardado .dat completo, sin comprimir.");
  pos=offset;
@@ -200,7 +253,26 @@ function spliceFile(bytes,changes){
  return result;
 }
 
-const saved={13873:["npc_royal_box","0e0000b9440000b1c4895893c3","caja real"]};
+// XYZ vectors from compatible PC saves. The last flag requires manual selection.
+const positions=new Map([["npc_royal_box", 13873, "0e0000b9440000b1c4895893c3"],
+ ["npc_tavern owner", 35437, "0e00c0a7450100f2c5e286c9c4"],
+ ["npc_captain", 35449, "0e0000a2450100f8c51c88cec4"],
+ ["npc_actor", 35353, "0e008096450060ffc5e6afd4c4"],
+ ["npc_gypsy", 35365, "0e0050a146000037454f931944"],
+ ["npc_wood_cutter", 35377, "0e0008884600c0464529882644"],
+ ["npc_guard", 35473, "0e00a0ba460000bb4596749c44"],
+ ["npc_guard_5", 35509, "0e943777465dc07fc5584d54c4"],
+ ["npc_guard_6", 35773, "0e00b0974600007345e1824b44"],
+ ["npc_guard_7", 35785, "0e3e52054666661e45c4710444"],
+ ["npc_guard_8", 35797, "0e87ae03461a442345747e0844"],
+ ["npc_guard_9", 30049, "0e00e8a4460010954572897944"],
+ ["npc_guard_10", 30061, "0e00c0a24600009645c2157b44"],
+ ["crafting_skull_3", 445, "0e00c01646008829c682c60dc5", true]].map(([name,id,raw,manual=false])=>[name,{id,raw,manual}]));
+function builtIn(w,rows){
+ const p=positions.get(w.name);
+ if(!p||rows.filter(r=>r.name===w.name).length!==1)return null;
+ return {raw:hex(p.raw),manual:p.manual||w.id!==p.id,otherId:w.id!==p.id};
+}
 const labels={bishop:"Obispo",actress:"Sra. Encanto · actriz",merchant:"Mercader",astrologer:"Astrólogo",citizen_woman_1:"Aldeana 1",citizen_woman_2:"Aldeana 2",witch:"Bruja",beekeeper:"Apicultor",potter:"Alfarero",shepherd:"Pastor",shepherds_wife:"Esposa del pastor",dig:"Dig",gypsy:"Barón gitano",wood_cutter:"Leñador",miller:"Molinero",blacksmith:"Herrero",farmer:"Granjero",carpenter:"Carpintero",engineer:"Ingeniero","farmers son":"Hijo del granjero",light_keeper:"Farero",inquisitor:"Inquisidor",cultist:"Snake",guard_torch:"Guardia con antorcha",ghost:"Fantasma",hunchback:"Jorobado",satyr:"Sátiro",alice:"Alice",lilya:"Lilya"};
 
 const el=id=>document.getElementById(id);
@@ -221,6 +293,12 @@ function repair(bytes,picks){
  for(const w of rows){
   if(!picks.has(w.id))continue;
   const to=picks.get(w.id);
+  const preset=builtIn(w,rows);
+  const fromBackup=reference.some(source=>{
+   const donor=source.map.get(w.id);
+   return donor?.name===w.name&&donor.fields.every(field=>same(field.raw,to));
+  });
+  ensure(fromBackup||(preset&&same(preset.raw,to)));
   ensure(w.affected&&usable(to)&&w.fields.some(v=>!same(v.raw,to)));
   for(const v of w.fields)changes.push({...v,to});
  }
@@ -244,7 +322,130 @@ const old=w=>people.find(p=>p.name===w.name);
 
 const rank=w=>w.affected?0:w.partial?1:old(w)?2:3;
 
-const messages={"Rescate de PNJ · v6 · Graveyard Keeper": "NPC Rescue · v6 · Graveyard Keeper", "Graveyard Keeper · Comunidad · v6": "Graveyard Keeper · Community · v6", "Rescate de PNJ": "NPC Rescue", "Caja de servicios reales, calavera, zombis y aldeanos. Todo se procesa en tu equipo.": "Royal Services Box, skull, zombies and villagers. All processing stays on your device.", "Cierra el juego y guarda una copia de toda la carpeta.": "Close the game and back up the entire save folder.", "Ranura de la carpeta": "Save slot", "· Elígela antes de abrir la carpeta.": "· Choose the slot before opening the folder.", "Carpeta de guardado": "Save folder", "Elegir carpeta": "Choose folder", "Selecciona la carpeta de Graveyard Keeper. Se leerán solo el .dat de esa ranura y sus respaldos directos. Los archivos se quedan en tu equipo.": "Choose your Graveyard Keeper folder. Only the selected slot’s .dat file and its backups in this folder will be read. Your files stay on your device.", "Partida actual": "Current save", "Elegir archivos sueltos": "Choose individual files", "o arrastrarlos aquí para usar otra ranura.": "or drop them here to use a different slot.", "Activa JavaScript para continuar": "Enable JavaScript to continue", "Para cada ID se prueba primero .backup.1 y después .backup.2. Si el registro ya estaba en cero, se busca en la siguiente copia. Puedes elegir «Sin cambios» para excluirlo. Revisa cada caso antes de descargar. Algunas posiciones pueden ser intencionales.": "For each ID, the tool checks .backup.1 first, then .backup.2 and so on. If the position is already zero, it checks the next backup. Choose “No changes” to skip an entry. Review each suggestion before downloading. Some zero positions may be intentional.", "Respaldos de referencia": "Reference backups", "Puedes cargar uno o más respaldos de la misma partida. Se comparan el nombre interno y el ID. Cambiar de referencia borra la selección.": "Choose one or more backups from the same playthrough. The tool matches internal names and IDs. Changing backups resets your selection.", "Buscar por nombre, código o ID": "Search by name, code or ID", "Buscar PNJ": "Search NPCs", "Descargar copia": "Download copy", "Cómo elegir un destino": "How to choose a destination", "Se muestran las dos posiciones actuales en X e Y, redondeadas. Solo se marca el fallo original si ambas son exactamente (0, 0). Si solo una está en cero, la reparación queda bloqueada.": "Both saved X and Y positions are displayed rounded. Repairs are available only when both positions are exactly (0, 0). If just one is zero, the entry is locked.", "El menú muestra destinos distintos a la posición actual. Cada destino indica el respaldo del que procede. Solo la caja real #13873 incluye una alternativa integrada. No mezcles guardados de partidas distintas, aunque usen la misma ranura.": "The menu shows alternative positions and their source backups. Only the Royal Services Box #13873 has a built-in fallback. Never mix saves from different playthroughs, even if they use the same slot.", "Si varios personajes comparten nombre, verifica su ID. No se ofrecen como destino el origen ni el punto común de retirada (15070, −6194).": "If characters share a name, check their IDs. The origin and the shared holding point (15070, −6194) are excluded as destinations.", "Cómo instalar y probar la copia": "How to install and test the copy", "En Windows pulsa Win + R y pega esta ruta.": "On Windows, press Win + R and paste this path.", "Con el juego cerrado y la carpeta respaldada, busca": "With the game closed and the folder backed up, look for", "en Descargas.": "in Downloads.", "Activa las extensiones de archivo. Renombra la copia a": "Show file extensions. Rename the copy to", "y sustituye solo ese archivo en la carpeta del juego. Conserva el .info y los respaldos.": "and replace only that file in the save folder. Keep the .info file and your backups.", "Comprueba al personaje en su horario antes de volver a guardar. Si algo falla, cierra el juego y recupera el original.": "Check the character during their usual hours before saving again. If anything goes wrong, close the game and restore the original file.", "Herramienta no oficial y experimental. La compatibilidad depende de la versión del guardado. La herramienta no evita futuros atascos.": "Unofficial, experimental tool. Compatibility depends on the save format. Characters may get stuck again.", "Elegir respaldos": "Choose backups", "La estructura del guardado no coincide con la que se puede verificar.": "Unsupported save structure.", "Los identificadores no corresponden a los registros revisados compatibles. Comprueba la carpeta y la ranura.": "No compatible records found. Check the folder and slot.", "El archivo parece incompleto. Vuelve a copiarlo cuando el juego haya terminado de guardar.": "The file appears incomplete. Copy it again after the game finishes saving.", "El tamaño no corresponde al guardado esperado. Selecciona el archivo de datos de la partida.": "Unexpected save size. Choose the save data file.", "El tamaño de una sección es incompatible con este lector.": "This reader cannot handle the size of a section in this file.", "No se reconoce el encabezado. Usa el guardado .dat completo, sin comprimir.": "Unrecognized header. Choose the complete, uncompressed .dat file.", "La tabla de textos del guardado está incompleta o tiene una codificación desconocida.": "The save’s string table is incomplete or uses an unknown encoding.", "Una referencia de texto queda fuera de la tabla.": "A text reference is outside the string table.", "Hay un campo desconocido (": "Unknown field (", ") en la posición ": ") at offset ", ". No se hicieron cambios.": ". No changes were made.", "Falta una posición verificable de ": "Missing a verifiable position for ", "Caja de servicios reales": "Royal Services Box", "Zombi trabajador": "Zombie worker", "Garret / Gerry · calavera": "Gerry · skull", "Calavera parlante": "Talking skull", "Zombi de la morgue": "Morgue zombie", "Burro": "Donkey", "Se moverán ": "Selected entries · ", "Elige un destino solo para quien siga atascado. La copia cambiará sus dos posiciones.": "Choose a destination only for an entry that is still stuck. The copy will update both positions.", " registros revisados · ": " records checked · ", " con ambas posiciones en cero": " with both positions at zero", "Solo consulta. Elige tu .dat actual arriba para poder repararlo.": "Read-only backup. Choose your current .dat above to repair it.", "Revisa los destinos antes de descargar. Solo se sugieren cambios si ambas posiciones están en cero. Para la caja se usa el destino integrado (1480, −1416) si falta una referencia válida.": "Review destinations before downloading. Changes are suggested only if both positions are zero. The box uses the built-in position (1480, −1416) if no valid backup position is available.", "Solo una en cero": "One position at zero", "Ambas en cero": "Both at zero", "Destino de ": "Destination for ", "Sin cambios": "No changes", "Sugerencia · ": "Suggested · ", "Integrado · ": "Built-in · ", "caja real": "Royal Services Box", "Se usará la posición integrada de la caja.": "The built-in box position is available.", "Solo consulta": "Read only", "Cambio bloqueado": "Change blocked", "Falta un respaldo válido": "Valid backup needed", "Fuera del origen": "Away from origin", "Elige 1.dat, otro .dat o un respaldo .dat.backup.1. El .info y los registros no contienen la partida completa.": "Choose 1.dat, another .dat or a .dat.backup.1 file. The .info file and logs do not contain the full save.", "El tamaño no corresponde al formato esperado.": "File size does not match the expected format.", "Revisando…": "Checking…", "No se pudo abrir la partida": "Could not open the save", "Comprueba que se haya copiado el archivo completo.": "Make sure the entire file was copied.", "Comparando respaldos…": "Comparing backups…", " · otra ranura, omitido": " · different slot, skipped", " coincidencias": " matches", " · no se pudo leer": " · could not read", " reparaciones sugeridas. Revisa la selección.": " suggested repairs. Review your selection.", "Elige una sola partida .dat junto a sus respaldos": "Choose one .dat save and its backups", "Por ejemplo, 1.dat, 1.dat.backup.1 y 1.dat.backup.2.": "For example, 1.dat, 1.dat.backup.1 and 1.dat.backup.2.", "Hay varias copias de ": "Multiple copies of ", "Revisa la ranura y la carpeta": "Check the slot and folder", "Elige la carpeta que contiene directamente el archivo de esa ranura o selecciona los archivos sueltos. Los respaldos por sí solos sirven para consulta.": "Select the folder directly containing the slot file or choose individual files. Backups alone are read-only.", " · Sin respaldos en esta carpeta": " · No backups in this folder", " · Respaldos encontrados ": " · Backups found ", "Vuelve a elegir la carpeta": "Choose the folder again", "Se revisará la ranura seleccionada.": "The selected slot will be checked.", "Copia verificada · ": "Verified copy · ", "No se pudo verificar la copia. El original está intacto.": "Could not verify the copy. Your original is unchanged.", "Esperando tu guardado": "Waiting for your save", "Se comprobarán las dos posiciones de los PNJ y de la caja de servicios reales. Tu archivo original queda intacto.": "The tool checks both positions of NPCs and the Royal Services Box. Your original file stays untouched.", "Capitán": "Captain", "Sra. Chain": "Ms. Chain", "Guardia": "Guard", "Obispo": "Bishop", "Sra. Encanto · actriz": "Ms. Charm · actress", "Mercader": "Merchant", "Astrólogo": "Astrologer", "Aldeana 1": "Villager 1", "Aldeana 2": "Villager 2", "Bruja": "Witch", "Apicultor": "Beekeeper", "Alfarero": "Potter", "Pastor": "Shepherd", "Esposa del pastor": "Shepherd’s wife", "Barón gitano": "Gypsy Baron", "Leñador": "Woodcutter", "Molinero": "Miller", "Herrero": "Blacksmith", "Granjero": "Farmer", "Carpintero": "Carpenter", "Ingeniero": "Engineer", "Hijo del granjero": "Farmer’s son", "Farero": "Lighthouse keeper", "Inquisidor": "Inquisitor", "Guardia con antorcha": "Torch guard", "Fantasma": "Ghost", "Jorobado": "Hunchback", "Sátiro": "Satyr", "Aldeano": "Villager", "Campesino": "Peasant"};
+const messages={
+ "Cierra el juego y conserva una copia del archivo actual antes de reemplazarlo.": "Close the game and keep a copy of your current save before replacing it.",
+ "Rescate de PNJ · v7 · Graveyard Keeper": "NPC Rescue · v7 · Graveyard Keeper",
+ "Rescate de PNJ": "NPC Rescue",
+ "Carpeta de guardado": "Save folder",
+ "Elegir carpeta": "Choose folder",
+ "Partida actual": "Current save",
+ "Buscar PNJ": "Search NPCs",
+ "Descargar copia": "Download copy",
+ "Elegir respaldos": "Choose backups",
+ "No se reconoce el formato de la partida.": "Unsupported save structure.",
+ "No se reconocen los personajes de esta partida.": "No compatible records found. Check the folder and slot.",
+ "El archivo parece incompleto. Vuelve a copiarlo cuando el juego haya terminado de guardar.": "The file appears incomplete. Copy it again after the game finishes saving.",
+ "Comprueba que el archivo .dat esté completo.": "Unexpected save size. Choose the save data file.",
+ "No se pudo leer una sección de la partida.": "This reader cannot handle the size of a section in this file.",
+ "No se reconoce el encabezado. Usa el guardado .dat completo, sin comprimir.": "Unrecognized header. Choose the complete, uncompressed .dat file.",
+ "La tabla de textos del guardado está incompleta o tiene una codificación desconocida.": "The save’s string table is incomplete or uses an unknown encoding.",
+ "Una referencia de texto queda fuera de la tabla.": "A text reference is outside the string table.",
+ "Hay un campo desconocido (": "Unknown field (",
+ ") en la posición ": ") at offset ",
+ ". No se hicieron cambios.": ". No changes were made.",
+ "Falta una posición verificable de ": "Missing a verifiable position for ",
+ "Caja de servicios reales": "Royal Services Box",
+ "Zombi trabajador": "Zombie worker",
+ "Calavera parlante": "Talking skull",
+ "Zombi de la morgue": "Morgue zombie",
+ "Burro": "Donkey",
+ "Una de las dos posiciones está en (0, 0)": "One of the two positions is (0, 0)",
+ "Destino de ": "Destination for ",
+ "Sin cambios": "No changes",
+ "Solo consulta": "Read only",
+ "Elige 1.dat o el .dat de tu ranura.": "Choose 1.dat or the .dat for your slot.",
+ "El tamaño no corresponde al formato esperado.": "File size does not match the expected format.",
+ "Revisando…": "Checking…",
+ "No se pudo abrir la partida": "Could not open the save",
+ "Comprueba que se haya copiado el archivo completo.": "Make sure the entire file was copied.",
+ "Comparando respaldos…": "Comparing backups…",
+ " · otra ranura, omitido": " · different slot, skipped",
+ " coincidencias": " matches",
+ " · no se pudo leer": " · could not read",
+ "Elige una sola partida .dat junto a sus respaldos": "Choose one .dat save and its backups",
+ "Por ejemplo, 1.dat, 1.dat.backup.1 y 1.dat.backup.2.": "For example, 1.dat, 1.dat.backup.1 and 1.dat.backup.2.",
+ "Hay varias copias de ": "Multiple copies of ",
+ "Revisa la ranura y la carpeta": "Check the slot and folder",
+ " · Sin respaldos en esta carpeta": " · No backups in this folder",
+ " · Respaldos: ": " · Backups: ",
+ "No se pudo verificar la copia. El original está intacto.": "Could not verify the copy. Your original is unchanged.",
+ "Capitán": "Captain",
+ "Sra. Chain": "Ms. Chain",
+ "Guardia": "Guard",
+ "Obispo": "Bishop",
+ "Sra. Encanto · actriz": "Ms. Charm · actress",
+ "Mercader": "Merchant",
+ "Astrólogo": "Astrologer",
+ "Aldeana 1": "Villager 1",
+ "Aldeana 2": "Villager 2",
+ "Bruja": "Witch",
+ "Apicultor": "Beekeeper",
+ "Alfarero": "Potter",
+ "Pastor": "Shepherd",
+ "Esposa del pastor": "Shepherd’s wife",
+ "Barón gitano": "Gypsy Baron",
+ "Leñador": "Woodcutter",
+ "Molinero": "Miller",
+ "Herrero": "Blacksmith",
+ "Granjero": "Farmer",
+ "Carpintero": "Carpenter",
+ "Ingeniero": "Engineer",
+ "Hijo del granjero": "Farmer’s son",
+ "Farero": "Lighthouse keeper",
+ "Inquisidor": "Inquisitor",
+ "Guardia con antorcha": "Torch guard",
+ "Fantasma": "Ghost",
+ "Jorobado": "Hunchback",
+ "Sátiro": "Satyr",
+ "Aldeano": "Villager",
+ "Campesino": "Peasant",
+ "Gerry · calavera": "Gerry · skull",
+ "Graveyard Keeper · v7": "Graveyard Keeper · v7",
+ "Ranura": "Slot",
+ "Abre la partida con sus respaldos.": "Load your save with its backups.",
+ "Abrir .dat": "Open .dat",
+ "Arrastra aquí tu .dat, con o sin respaldos.": "Drop your .dat here, with or without backups.",
+ "¿Dónde está mi partida?": "Where is my save?",
+ "En Windows, pulsa Win + R y pega esta ruta.": "On Windows, press Win + R and paste this path.",
+ "Si juegas en la ranura 1, busca 1.dat.": "For slot 1, look for 1.dat.",
+ "Buscar por nombre o ID": "Search by name or ID",
+ "Ver todos": "Show all",
+ "Sin resultados.": "No results.",
+ "Respaldos": "Backups",
+ "Usa copias de esta misma partida. Al cambiarlas se reinicia la selección.": "Use backups from this playthrough. Changing them resets your selection.",
+ "Cómo usar la copia": "How to use your copy",
+ "Cierra el juego y guarda el original en otra carpeta.": "Close the game and keep the original in a separate folder.",
+ "Renombra": "Rename",
+ "a": "to",
+ "y reemplaza solo ese archivo.": "and replace only that file.",
+ "Abre la partida y revisa los cambios antes de guardar.": "Load the game and check the changes before saving.",
+ "¿Cuándo necesito un respaldo?": "When do I need a backup?",
+ "Los zombis y los PNJ que se desplazan necesitan una copia anterior de tu partida.": "Zombies and moving NPCs need an earlier save from the same playthrough.",
+ "Horadric, el capitán, Vagner, el barón gitano, el leñador, siete guardias y la caja de servicios reales tienen una posición fija. Para Gerry puedes elegir una posición manualmente.": "Horadric, the captain, Vagner, the Gypsy Baron, the woodcutter, seven guards and the Royal Services Box have fixed positions. You can choose a position for Gerry manually.",
+ "Si hay varios respaldos, se revisa primero .backup.1 y luego .backup.2.": "Backups are checked in order, starting with .backup.1, then .backup.2.",
+ "¿Por qué no puedo mover a un personaje?": "Why can’t I move a character?",
+ "Solo se pueden cambiar personajes con las dos posiciones en (0, 0). Algunos desaparecen por su horario o por una misión.": "Both saved positions must be (0, 0). Some characters leave because of their schedule or a quest.",
+ "Si falta un destino, añade un respaldo en el que el personaje esté en su sitio.": "If no destination is available, add a backup with the character in the right place.",
+ "Los archivos se procesan en tu dispositivo.": "Files are processed on your device.",
+ "Para revisar · ": "Needs review · ",
+ "Elige «Sin cambios» para dejar a un personaje donde está.": "Choose “No changes” to leave a character where they are.",
+ "Este respaldo es de solo lectura. Abre tu .dat para hacer cambios.": "This backup is read-only. Open your .dat to make changes.",
+ "Solo se puede reparar si ambas posiciones están en (0, 0).": "Both positions must be (0, 0) to repair this entry.",
+ "Revisados · ": "Checked · ",
+ "Seleccionados · ": "Selected · ",
+ "Elige a quién mover.": "Choose who to move.",
+ "Posición fija": "Fixed position",
+ "Posición de Gerry": "Gerry’s position",
+ "Comprueba el destino antes de mover a Gerry.": "Check the destination before moving Gerry.",
+ "ID distinto · comprueba el destino": "Different ID · check destination",
+ "Copia lista · ": "Copy ready · ",
+ "Abre la carpeta que contiene el .dat de esa ranura.": "Open the folder containing that slot’s .dat file.",
+ "Elige la carpeta para esta ranura.": "Choose the folder for this slot.",
+ "Sin este fallo": "Not affected",
+ "Posibles atascos · ": "Possibly stuck · ",
+ "Ningún personaje tiene ambas posiciones en (0, 0)": "No entries have both positions at (0, 0)",
+ "Añade un respaldo anterior": "Add an earlier backup"
+};
 let language="es";
 function tr(text){return language==="en"&&Object.hasOwn(messages,text)?messages[text]:text}
 function translateError(text){
@@ -290,7 +491,7 @@ function switchLanguage(next){
 function title(w){
  if(w.name==="npc_royal_box")return tr("Caja de servicios reales");
  if(w.name.startsWith("worker_zombie_"))return tr("Zombi trabajador");
- if(w.name.startsWith("crafting_skull_"))return tr("Garret / Gerry · calavera");
+ if(w.name.startsWith("crafting_skull_"))return tr("Gerry · calavera");
  if(w.name==="talking_skull")return tr("Calavera parlante");
  if(w.name==="zombie_in_mortuary")return tr("Zombi de la morgue");
  if(w.name==="donkey")return tr("Burro");
@@ -299,71 +500,94 @@ function title(w){
 }
 function refresh(){
  el("make").disabled=!picks.size;
- el("summary").textContent=picks.size?tr("Se moverán ")+picks.size+" · "+current.rows.filter(w=>picks.has(w.id)).map(w=>title(w)+" #"+w.id+" → "+fmt(picks.get(w.id))).join(" · "):tr("Elige un destino solo para quien siga atascado. La copia cambiará sus dos posiciones.");
+ el("summary").textContent=picks.size?tr("Seleccionados · ")+picks.size:tr("Elige a quién mover.");
  bind("result",()=>"");
 }
 const normalize=s=>s.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"");
-el("search").oninput=()=>{
- for(const row of el("list").children)row.hidden=!normalize(row.firstChild.textContent).includes(normalize(el("search").value.trim()));
-};
+function filterRows(){
+ const q=normalize(el("search").value.trim());
+ let count=0;
+ for(const row of el("list").children){
+  const show=q?row.searchKey.includes(q):el("all").checked||row.needsReview;
+  row.hidden=!show;
+  if(show)count++;
+ }
+ el("empty").hidden=!!count||!q;
+}
+el("all").onchange=filterRows;
+el("search").oninput=filterRows;
 function render(keep=null){
  el("list").hidden=false;picks.clear();refresh();el("list").replaceChildren();el("search").value="";
  const {rows,backup}=current;
- const total=rows.filter(w=>w.affected).length;
- el("state").className=total?"alert":"good";
- bind("status",()=>rows.length+tr(" registros revisados · ")+total+tr(" con ambas posiciones en cero"));
- bind("info",()=>backup?tr("Solo consulta. Elige tu .dat actual arriba para poder repararlo."):tr("Revisa los destinos antes de descargar. Solo se sugieren cambios si ambas posiciones están en cero. Para la caja se usa el destino integrado (1480, −1416) si falta una referencia válida."));
+ const total=rows.filter(w=>w.affected).length,partial=rows.filter(w=>w.partial).length;
+ if(!keep)el("all").checked=false;
+ el("state").className=total||partial?"alert":"good";
+ bind("status",()=>total?tr("Posibles atascos · ")+total:partial?tr("Para revisar · ")+partial:tr("Ningún personaje tiene ambas posiciones en (0, 0)"));
+ bind("info",()=>backup?tr("Este respaldo es de solo lectura. Abre tu .dat para hacer cambios."):total?tr("Elige «Sin cambios» para dejar a un personaje donde está."):partial?tr("Solo se puede reparar si ambas posiciones están en (0, 0)."):tr("Revisados · ")+rows.length);
  el("panel").hidden=false;
- el("donor").hidden=el("controls").hidden=backup;
+ el("donor").hidden=el("controls").hidden=backup||!total;
+ let available=0;
  for(const w of [...rows].sort((a,b)=>rank(a)-rank(b))){
   const row=document.createElement("div"),left=document.createElement("div"),select=document.createElement("select");
-  row.className="entry"+(w.affected||w.partial?" warn":"");
+  row.needsReview=w.affected||w.partial;
+  row.searchKey=normalize(title(w)+" "+w.name+" #"+w.id);
+  row.className=row.needsReview?"entry warn":"entry";
   function line(tag,text){const node=document.createElement(tag);node.textContent=text;left.append(node)}
-  line("b",title(w));line("small",w.name+" · #"+w.id);
-  line("small",w.fields.map(p=>fmt(p.raw)).join(" / "));
-  if(w.affected||w.partial)line("b",w.partial?tr("Solo una en cero"):tr("Ambas en cero"));
-
-  const options=[];
+  line("b",title(w));
+  const details=document.createElement("details"),summary=document.createElement("summary"),coords=document.createElement("small");
+  summary.textContent="#"+w.id;
+  coords.textContent=w.name+" · "+w.fields.map(p=>fmt(p.raw)).join(" / ");
+  details.append(summary,coords);left.append(details);
+  if(w.partial)line("small",tr("Una de las dos posiciones está en (0, 0)"));
+ const options=[];
   function add(label,raw){
    if(!w.affected||!usable(raw)||w.fields.every(v=>same(v.raw,raw))||options.some(r=>same(r,raw)))return;
    options.push(raw);select.add(new Option(label+" "+fmt(raw),String(options.length)));
   }
   select.required=true;select.setAttribute("aria-label",tr("Destino de ")+title(w)+" "+w.id);
   select.add(new Option(tr("Sin cambios"),""));
-  const s=saved[w.id];
+  const preset=builtIn(w,rows);
   for(const source of reference){
    const r=source.map.get(w.id);
    if(r?.name===w.name&&same(r.fields[0].raw,r.fields[1].raw))add(source.name,r.fields[0].raw);
   }
   const live=options.length;
-  if(live&&w.affected)line("small",tr("Sugerencia · ")+select.options[1].textContent);
 
 
-  if(s?.[0]===w.name)add(tr("Integrado · ")+tr(s[2]),hex(s[1]));
 
+  if(preset){
+   const label=tr(w.name==="crafting_skull_3"?"Posición de Gerry":"Posición fija");
+   add(label,preset.raw);
+   if(w.affected&&!backup){
+    if(preset.otherId)line("small",tr("ID distinto · comprueba el destino"));
+    if(w.name==="crafting_skull_3")line("small",tr("Comprueba el destino antes de mover a Gerry."));
+
+   }
+  }
   select.onchange=()=>{if(select.value)picks.set(w.id,options[+select.value-1]);else picks.delete(w.id);refresh()};
-  const boxFallback=!live&&w.id===13873&&w.name==="npc_royal_box"&&options.length>0;
-  if(boxFallback&&w.affected)line("small",tr("Se usará la posición integrada de la caja."));
-  if((live||boxFallback)&&w.affected&&!backup){
-   const idx=keep?options.findIndex(v=>keep.has(w.id)&&same(v,keep.get(w.id))):0;
+  if(options.length&&w.affected&&!backup){
+   const idx=keep?options.findIndex(v=>keep.has(w.id)&&same(v,keep.get(w.id))):(live||!preset?.manual?0:-1);
    if(idx>=0){select.value=String(idx+1);picks.set(w.id,options[idx])}else select.value="";
   }
   row.append(left);
   if(backup||w.partial||!options.length){
-   const msg=document.createElement("small");msg.textContent=backup?tr("Solo consulta"):w.partial?tr("Cambio bloqueado"):w.affected?tr("Falta un respaldo válido"):tr("Fuera del origen");row.append(msg);
-  }else row.append(select);
+   const msg=document.createElement("small");msg.textContent=backup?tr("Solo consulta"):w.partial?tr("Sin cambios"):w.affected?tr("Añade un respaldo anterior"):tr("Sin este fallo");row.append(msg);
+  }else{available++;row.append(select)}
   el("list").append(row);
  }
- el("list").scrollTop=0;refresh();
+ el("controls").hidden=!available;
+ if(total&&!available&&!backup)bind("info",()=>tr("Si falta un destino, añade un respaldo en el que el personaje esté en su sitio."));
+ el("list").scrollTop=0;filterRows();refresh();
 }
 async function read(f){
- ensure(/\.dat(?:\.backup(?:\.\d+)?)?$/i.test(f.name),"Elige 1.dat, otro .dat o un respaldo .dat.backup.1. El .info y los registros no contienen la partida completa.");
+ ensure(/\.dat(?:\.backup(?:\.\d+)?)?$/i.test(f.name),"Elige 1.dat o el .dat de tu ranura.");
  ensure(f.size>1000000&&f.size<=32*MB,"El tamaño no corresponde al formato esperado.");
  const bytes=new Uint8Array(await f.arrayBuffer());
  return {bytes,rows:inspect(bytes)};
 }
 async function review(f){
  if(!f)return;
+ el("review").hidden=false;el("state").className="";
  const ticket=++version;refVersion++;reference=[];current=null;
  bind("source",()=>"");el("panel").hidden=true;el("install").open=el("donor").open=false;
  bind("meta",()=>f.name+" · "+(f.size/MB).toFixed(2)+" MB");
@@ -403,13 +627,14 @@ async function donors(files,auto=false){
  }
  if(ticket!==refVersion)return;
  reference=sources;render();
- const suggested=picks.size;bind("source",()=>notes.map(n=>n()).join("  /  ")+" · "+suggested+tr(" reparaciones sugeridas. Revisa la selección."));
+ el("donor").open=sources.length!==files.length;bind("source",()=>notes.map(n=>n()).join("  /  "));
 }
 async function batch(files){
  if(!files.length)return;
  if(files.length===1)return review(files[0]);
  const main=files.filter(f=>/\.dat$/i.test(f.name));
  if(main.length!==1){
+  el("review").hidden=false;el("state").className="error";el("install").open=false;
   version++;refVersion++;current=null;el("panel").hidden=true;bind("meta",()=>"");
   bind("status",()=>tr("Elige una sola partida .dat junto a sus respaldos"));
   bind("info",()=>tr("Por ejemplo, 1.dat, 1.dat.backup.1 y 1.dat.backup.2."));return;
@@ -423,22 +648,24 @@ async function readFolder(files){
  const slot=files.filter(f=>/^[1-9][0-9]*$/.test(number)&&(!f.webkitRelativePath||f.webkitRelativePath.split("/").length===2)&&f.name.toLowerCase().startsWith(target)&&/^[0-9]+\.dat(?:\.backup(?:\.\d+)?)?$/i.test(f.name));
  const main=slot.filter(f=>f.name.toLowerCase()===target);
  if(main.length!==1){
+  el("review").hidden=false;el("state").className="error";el("install").open=false;
   version++;refVersion++;current=null;reference=[];picks.clear();
   el("panel").hidden=true;bind("meta",()=>"");el("state").className="error";el("install").open=false;
   bind("status",()=>main.length?tr("Hay varias copias de ")+target:tr("Revisa la ranura y la carpeta"));
-  bind("info",()=>tr("Elige la carpeta que contiene directamente el archivo de esa ranura o selecciona los archivos sueltos. Los respaldos por sí solos sirven para consulta."));
+  bind("info",()=>tr("Abre la carpeta que contiene el .dat de esa ranura."));
   return;
  }
  const ticket=version+1;
  await batch(slot);
  if(ticket===version&&current){
  const baseMeta=el("meta").textContent, count=slot.length-1;
- bind("meta",()=>baseMeta+(count?tr(" · Respaldos encontrados ")+count:tr(" · Sin respaldos en esta carpeta")));
+ bind("meta",()=>baseMeta+(count?tr(" · Respaldos: ")+count:tr(" · Sin respaldos en esta carpeta")));
 }
 }
 el("slot").onchange=()=>{
+ el("review").hidden=true;el("state").className="";
  version++;refVersion++;current=null;reference=[];picks.clear();bind("meta",()=>"");
- el("panel").hidden=true;el("install").open=false;bind("status",()=>tr("Vuelve a elegir la carpeta"));bind("info",()=>tr("Se revisará la ranura seleccionada."));
+ el("panel").hidden=true;el("install").open=false;bind("status",()=>tr("Elige la carpeta para esta ranura."));bind("info",()=>"");
 };
 el("folder").onchange=function(){const files=[...this.files];this.value="";return readFolder(files)};
 el("file").onchange=function(){batch([...this.files]);this.value=""};
@@ -452,11 +679,9 @@ el("make").onclick=()=>{
   const result=repair(current.bytes,picks),a=document.createElement("a");
   const url=URL.createObjectURL(new Blob([result],{type:"application/octet-stream"}));
   a.href=url;a.download=el("out").textContent;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),60000);
-  const downloaded=a.download;bind("result",()=>tr("Copia verificada · ")+downloaded);el("install").open=true;
+  const downloaded=a.download;bind("result",()=>tr("Copia lista · ")+downloaded);el("install").open=true;el("install").scrollIntoView?.({block:"nearest"});
  }catch(e){bind("result",()=>tr("No se pudo verificar la copia. El original está intacto."));}
 };
-bind("status",()=>tr("Esperando tu guardado"));
-bind("info",()=>tr("Se comprobarán las dos posiciones de los PNJ y de la caja de servicios reales. Tu archivo original queda intacto."));
 collectText();
 el("es").onclick=()=>switchLanguage("es");
 el("en").onclick=()=>switchLanguage("en");
